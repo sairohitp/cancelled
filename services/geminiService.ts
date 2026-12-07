@@ -1,6 +1,8 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
+// Created on first use, so the app still renders when no API key is configured.
+let client: GoogleGenAI | undefined;
+const ai = { get models() { return (client ??= new GoogleGenAI({ apiKey: process.env.API_KEY as string })).models; } };
 
 export const geminiService = {
   generateLikeReason: async (celebrityName: string): Promise<string> => {
